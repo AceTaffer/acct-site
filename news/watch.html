@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安全终端手环 · 守护每一个不会消失的你</title>
+<link rel="stylesheet" href="news.css?v=3">
+<style>
+  body { background: #f6f6f4; }
+  .promo-wrap { max-width: 880px; margin: 0 auto; padding: 50px 20px 0; }
+  .brand-line { text-align: center; font-size: 11px; letter-spacing: 6px; color: #999; margin-bottom: 26px; font-family: Arial, sans-serif; }
+  .promo-title { font-family: "SimHei", "黑体", sans-serif; font-size: 40px; font-weight: bold; text-align: center; color: #111; letter-spacing: 4px; }
+  .promo-sub { text-align: center; color: #777; font-size: 14px; margin-top: 12px; letter-spacing: 2px; }
+  .promo-hero {
+    margin: 44px auto 36px; width: 260px; height: 260px; position: relative;
+    border-radius: 50%; border: 14px solid #111;
+    background: radial-gradient(circle at 50% 42%, #1b1b1b 0 30%, #0a0a0a 70%);
+    box-shadow: 0 24px 60px rgba(0,0,0,.25);
+  }
+  .promo-hero::before { content: ""; position: absolute; inset: 34px; border-radius: 50%; border: 2px solid #2e2e2e; }
+  .promo-hero::after {
+    content: "SAFE"; position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #33ff33; font-family: "Consolas", monospace; font-size: 26px; letter-spacing: 8px;
+    text-shadow: 0 0 10px rgba(51,255,51,.6); animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: .45; } }
+  .intro-p { text-align: center; color: #555; font-size: 13px; line-height: 2; max-width: 620px; margin: 0 auto; }
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+  .feature { border: 1px solid #ddd; background: #fff; padding: 18px 16px; }
+  .feature h4 { font-family: "SimHei", "黑体", sans-serif; font-size: 15px; margin-bottom: 8px; }
+  .feature p { font-size: 12px; color: #666; line-height: 1.9; transition: color .6s; }
+  body.w-weird .feature p { color: #8a6d6d; }
+  .section-title { font-family: "SimHei", "黑体", sans-serif; font-size: 20px; color: #111; margin: 56px 0 18px; border-left: 5px solid #111; padding-left: 12px; letter-spacing: 2px; }
+  .section-title .en { font-size: 10px; color: #aaa; letter-spacing: 3px; margin-left: 10px; font-family: Arial, sans-serif; }
+  .buy-row { text-align: center; margin-top: 44px; }
+  .buy-btn { font-family: "SimHei", "黑体", sans-serif; font-size: 15px; letter-spacing: 4px; background: #111; color: #fff; border: none; padding: 12px 46px; cursor: pointer; }
+  .buy-btn:hover { background: #b00000; }
+  .scene-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .scene { background: #fff; border: 1px solid #e2e2e2; padding: 16px; font-size: 12px; line-height: 1.9; color: #555; }
+  .scene b { color: #111; font-family: "SimHei", "黑体", sans-serif; display: block; margin-bottom: 6px; }
+  .review { background: #fff; border: 1px solid #e2e2e2; padding: 14px 16px; margin-bottom: 10px; font-size: 12px; color: #555; line-height: 1.9; }
+  .review .stars { color: #d9a441; letter-spacing: 2px; }
+  .review .who { color: #999; font-size: 11px; }
+  .faq { background: #fff; border: 1px solid #e2e2e2; padding: 14px 16px; margin-bottom: 10px; font-size: 12px; color: #555; line-height: 1.9; }
+  .faq b { color: #111; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+  .stat { background: #fff; border: 1px solid #e2e2e2; text-align: center; padding: 18px 8px; }
+  .stat .num { font-family: "SimHei", "黑体", sans-serif; font-size: 24px; font-weight: bold; color: #b00000; }
+  .stat .lbl { font-size: 11px; color: #888; margin-top: 6px; }
+  .weird { display: none; color: #b00000; font-size: 13px; text-align: center; margin-top: 18px; letter-spacing: 1px; line-height: 2; }
+  body.w-weird .weird { display: block; }
+  .bottom-gap { height: 40vh; }
+
+  /* 使用流程 */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { background: #fff; border: 1px solid #e2e2e2; padding: 20px 18px; position: relative; }
+  .step .n { font-family: "SimHei", "黑体", sans-serif; font-size: 30px; font-weight: bold; color: #d8d8d8; }
+  .step h4 { font-family: "SimHei", "黑体", sans-serif; font-size: 15px; margin: 6px 0 8px; }
+  .step p { font-size: 12px; color: #666; line-height: 1.9; }
+
+  /* 规格 / 对比 表格 */
+  .spec-table, .cmp-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 12.5px; }
+  .spec-table td, .cmp-table td, .cmp-table th { border: 1px solid #e2e2e2; padding: 9px 14px; }
+  .spec-table td.k { color: #888; width: 190px; background: #fafafa; }
+  .cmp-table th { background: #111; color: #fff; font-family: "SimHei", "黑体", sans-serif; font-weight: normal; letter-spacing: 1px; }
+  .cmp-table td.win { color: #b00000; font-weight: bold; }
+
+  /* 套餐 */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .plan { border: 1px solid #ddd; background: #fff; padding: 22px 18px; }
+  .plan .pname { font-family: "SimHei", "黑体", sans-serif; font-size: 18px; font-weight: bold; }
+  .plan .price { font-family: "SimHei", "黑体", sans-serif; font-size: 26px; font-weight: bold; margin: 10px 0; color: #111; }
+  .plan ul { list-style: none; font-size: 12px; color: #666; line-height: 2.1; margin: 10px 0 16px; }
+  .plan ul li::before { content: "· "; color: #b00000; }
+  .plan .choose { display: block; text-align: center; border: 1px solid #111; padding: 8px; font-size: 12.5px; cursor: pointer; letter-spacing: 2px; }
+  .plan .choose:hover { background: #111; color: #fff; }
+  .plan.forever { border: 2px solid #b00000; background: #fff8f8; }
+  .plan.forever .pname { color: #b00000; }
+  .plan.forever .price { color: #b00000; font-size: 20px; }
+  .plan.forever ul li::before { color: #b00000; }
+
+  /* 品牌历程 */
+  .history { border-left: 2px solid #ddd; margin-left: 8px; padding-left: 22px; }
+  .h-item { margin-bottom: 18px; position: relative; }
+  .h-item::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; background: #111; transform: rotate(45deg); }
+  .h-item .y { font-family: "Consolas", monospace; font-size: 11px; color: #b00000; letter-spacing: 1px; }
+  .h-item .t { font-family: "SimHei", "黑体", sans-serif; font-size: 14px; font-weight: bold; margin: 2px 0 4px; }
+  .h-item .d { font-size: 12px; color: #666; line-height: 1.9; }
+
+  /* 媒体评价 */
+  .media { background: #fff; border: 1px solid #e2e2e2; padding: 16px 18px; margin-bottom: 10px; font-size: 12.5px; color: #555; line-height: 1.9; font-style: italic; }
+  .media .src { display: block; text-align: right; font-size: 11px; color: #999; font-style: normal; margin-top: 6px; }
+
+  /* 订阅 */
+  .subscribe { background: #111; color: #ccc; padding: 30px; text-align: center; margin-top: 20px; }
+  .subscribe h3 { font-family: "SimHei", "黑体", sans-serif; color: #fff; font-size: 18px; letter-spacing: 2px; }
+  .subscribe p { font-size: 12px; color: #888; margin: 10px 0 16px; }
+  .subscribe .row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .subscribe input { width: 260px; padding: 8px 10px; border: 1px solid #444; background: #1b1b1b; color: #eee; font-size: 12px; }
+  .subscribe button { padding: 8px 22px; background: #b00000; color: #fff; border: none; font-size: 12px; cursor: pointer; letter-spacing: 2px; }
+
+  /* ============================================================
+     全屏恐怖层
+     ============================================================ */
+  #fullscreen {
+    position: fixed; inset: 0; background: #000; z-index: 999;
+    opacity: 0; pointer-events: none; transition: opacity 2.2s ease;
+    overflow: hidden;
+  }
+  body.w-full #fullscreen { opacity: 1; pointer-events: auto; }
+  body.w-full { overflow: hidden; }
+  #fs-bed {
+    position: absolute; inset: 0;
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 15px; line-height: 1.55;
+    color: rgba(40, 255, 40, 0.5);
+    word-break: break-all;
+    overflow: hidden;
+    padding: 0 4px;
+    text-shadow: 0 0 6px rgba(40,255,40,.35);
+    user-select: none;
+    animation: bedPulse 4s ease-in-out infinite;
+  }
+  @keyframes bedPulse { 50% { opacity: 0.55; } }
+  #fs-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  #fs-center .line1 { color: #f2f2f2; font-family: "SimHei", "黑体", sans-serif; font-size: clamp(26px, 4vw, 46px); font-weight: bold; letter-spacing: 4px; text-shadow: 0 0 14px rgba(255,255,255,.35); animation: fsIn 3s ease both; }
+  #fs-center .line2 { color: #f2f2f2; font-family: "SimHei", "黑体", sans-serif; font-size: clamp(22px, 3.4vw, 38px); letter-spacing: 4px; margin-top: 10px; animation: fsIn 3s ease 1.2s both; }
+  #fs-center .line3 { color: #d90000; font-family: "SimHei", "黑体", sans-serif; font-size: clamp(30px, 5vw, 60px); font-weight: bold; letter-spacing: 8px; margin-top: 18px; text-shadow: 0 0 18px rgba(217,0,0,.6); animation: fsIn 3s ease 2.4s both; }
+  @keyframes fsIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  #fs-exit { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: 12px; color: rgba(255,255,255,.5); letter-spacing: 3px; cursor: pointer; border: 1px solid rgba(255,255,255,.25); padding: 8px 22px; background: transparent; font-family: "SimSun", serif; }
+  #fs-exit:hover { color: #fff; border-color: #fff; }
+
+  @media (max-width: 800px) {
+    .feature-grid, .scene-grid, .stats, .steps, .plans { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="scanlines"></div>
+
+<div id="fullscreen">
+  <div id="fs-bed"></div>
+  <div id="fs-center">
+    <div class="line1">我们注意到你在往下滑。</div>
+    <div class="line2">我们什么都注意到。</div>
+    <div class="line3">别转身。</div>
+  </div>
+  <button id="fs-exit" type="button" onclick="location.href='../projects.html'">← 离 开</button>
+</div>
+
+<div class="promo-wrap">
+  <div class="brand-line">S A F E B A N D</div>
+  <h1 class="promo-title">安全终端手环</h1>
+  <div class="promo-sub">守护每一个「不会消失」的你</div>
+
+  <div class="promo-hero"></div>
+
+  <p class="intro-p">
+    近期失踪案件频发。安全终端手环实时记录你的位置，并在异常时自动报备至家属与本地安全中心——
+    让每一次外出，都有人知道你在哪里。
+  </p>
+
+  <div class="feature-grid">
+    <div class="feature"><h4>实时定位</h4><p>每 30 秒上传一次位置。轨迹保留 90 天，可随时查看。</p></div>
+    <div class="feature"><h4>一键报备</h4><p>遇到危险时轻按两次侧键，即可向紧急联系人发送当前位置。</p></div>
+    <div class="feature"><h4>异常提醒</h4><p>当位置长时间不变或信号中断时，手环会主动发出提醒。</p></div>
+  </div>
+
+  <h2 class="section-title">使用方法 <span class="en">HOW IT WORKS</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h4>佩戴</h4><p>将手环戴在手腕上。它会自动贴合，并开始记录。</p></div>
+    <div class="step"><div class="n">02</div><h4>连接</h4><p>用手机靠近手环，自动完成配对。无需手动输入密码。</p></div>
+    <div class="step"><div class="n">03</div><h4>守护</h4><p>此后，你不需要再做什么。它一直在。</p></div>
+  </div>
+
+  <h2 class="section-title">适用场景 <span class="en">SCENARIOS</span></h2>
+  <div class="scene-grid">
+    <div class="scene"><b>夜间通勤</b>下班晚归，手环会把你最后一公里的路线发给家人。</div>
+    <div class="scene"><b>独居生活</b>独居老人 12 小时未移动，手环会自动报备社区。</div>
+    <div class="scene"><b>户外出行</b>山区信号弱，手环会缓存轨迹，恢复后自动补传。</div>
+    <div class="scene"><b>儿童看护</b>孩子离开设定范围时，家长手机会立刻收到提醒。</div>
+  </div>
+
+  <h2 class="section-title">真实案例 <span class="en">CASES</span></h2>
+  <div class="scene-grid">
+    <div class="scene"><b>案例 01 · 河崆</b>一位女士深夜回家途中手环信号中断，家属收到预警后报警。三天后，她在城郊加油站被找到——她说她「不记得这三天的事」。</div>
+    <div class="scene"><b>案例 02 · 广南</b>一位老人在公园走失。手环的轨迹显示他在同一个长椅上坐了 11 个小时，但监控里那张长椅一直是空的。</div>
+    <div class="scene"><b>案例 03 · 禾丰</b>一名儿童在放学路上失联。手环最后一次上传的位置，是他家的客厅——距离失踪地点 4 公里。</div>
+    <div class="scene"><b>案例 04 · 白水</b>多位用户反映：手环会在凌晨 3 点 14 分自动开机，并播放一段他们从没设过的录音。</div>
+  </div>
+
+  <h2 class="section-title">用户评价 <span class="en">REVIEWS</span></h2>
+  <div class="review"><span class="stars">★★★★★</span>「买给爸妈的，很安心。现在每天都知道他们在哪。」<span class="who">— 河崆市民 · 王女士</span></div>
+  <div class="review"><span class="stars">★★★★★</span>「它每天早上都会提醒我出门，晚上提醒我回家。」<span class="who">— 河崆市民 · 李先生</span></div>
+  <div class="review"><span class="stars">★★★★☆</span>「它记得我走过的每一步。连我自己都忘了的那些路，它都记得。」<span class="who">— 河崆市民 · 匿名</span></div>
+  <div class="review"><span class="stars">★★★★★</span>「用了半年，从来不摘。现在摘下来反而不习惯，总觉得有人在等我。」<span class="who">— 临江市民 · 张女士</span></div>
+
+  <h2 class="section-title">数据 <span class="en">BY THE NUMBERS</span></h2>
+  <div class="stats">
+    <div class="stat"><div class="num">12,048</div><div class="lbl">已守护用户</div></div>
+    <div class="stat"><div class="num">1,204</div><div class="lbl">本月报备次数</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失联未报备</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl">在线率</div></div>
+  </div>
+
+  <h2 class="section-title">产品规格 <span class="en">SPECS</span></h2>
+  <table class="spec-table">
+    <tr><td class="k">型号</td><td>SafeBand S1</td></tr>
+    <tr><td class="k">尺寸 / 重量</td><td>42 × 16 × 9 mm · 28 g</td></tr>
+    <tr><td class="k">电池</td><td>7 天续航（省电模式 14 天）</td></tr>
+    <tr><td class="k">防水</td><td>IPX7 · 游泳可佩戴</td></tr>
+    <tr><td class="k">连接</td><td>蓝牙 4.0 / 2G 短信回传</td></tr>
+    <tr><td class="k">定位</td><td>GPS + 基站辅助</td></tr>
+    <tr><td class="k">佩戴方式</td><td>磁吸表扣 · 需专用工具取下</td></tr>
+    <tr><td class="k">工作温度</td><td>-10°C ~ 55°C（夜间会自动升温 1~2°C）</td></tr>
+    <tr><td class="k">数据保留</td><td>永久保存（不可删除）</td></tr>
+  </table>
+
+  <h2 class="section-title">安全终端手环 vs 普通手环 <span class="en">COMPARISON</span></h2>
+  <table class="cmp-table">
+    <tr><th>对比项</th><th>普通手环</th><th>安全终端手环</th></tr>
+    <tr><td>实时定位</td><td>可选</td><td class="win">持续上传，无法关闭</td></tr>
+    <tr><td>轨迹记录</td><td>7 天</td><td class="win">永久保存</td></tr>
+    <tr><td>异常报备</td><td>手动</td><td class="win">自动，且报备给「我们」</td></tr>
+    <tr><td>可摘除</td><td>随时</td><td class="win">需专用工具</td></tr>
+    <tr><td>隐私</td><td>你自己保管</td><td class="win">由我们保管，更安全</td></tr>
+    <tr><td>消失时</td><td>无人知晓</td><td class="win">我们立刻知道</td></tr>
+  </table>
+
+  <h2 class="section-title">选择你的守护方案 <span class="en">PLANS</span></h2>
+  <div class="plans">
+    <div class="plan">
+      <div class="pname">基础守护</div>
+      <div class="price">免费</div>
+      <ul>
+        <li>实时定位</li>
+        <li>轨迹保留 7 天</li>
+        <li>基础异常提醒</li>
+      </ul>
+      <span class="choose" onclick="alert('基础版需购买手环后开通。')">了解详情</span>
+    </div>
+    <div class="plan">
+      <div class="pname">家庭守护</div>
+      <div class="price">¥299 / 年</div>
+      <ul>
+        <li>全家共享定位</li>
+        <li>轨迹保留 90 天</li>
+        <li>自动异常报备</li>
+        <li>优先客服响应</li>
+      </ul>
+      <span class="choose" onclick="alert('家庭版名额已满。')">了解详情</span>
+    </div>
+    <div class="plan forever">
+      <div class="pname">永久守护</div>
+      <div class="price">唯一方案 · 终将选择</div>
+      <ul>
+        <li>无法取消</li>
+        <li>无法摘除</li>
+        <li>包含你不需要的那些地方</li>
+        <li>总有人在看着你</li>
+      </ul>
+      <span class="choose" onclick="alert('你已经在方案内了。')">了解详情</span>
+    </div>
+  </div>
+
+  <h2 class="section-title">品牌历程 <span class="en">HISTORY</span></h2>
+  <div class="history">
+    <div class="h-item"><div class="y">2003</div><div class="t">安全终端事业部成立</div><div class="d">最初只有三个人，办公地点在河崆市高新南路的一间地下室。</div></div>
+    <div class="h-item"><div class="y">2004</div><div class="t">失踪潮开始</div><div class="d">同年 11 月，本市失踪人数创下历史新高。我们意识到，我们需要做得更多。</div></div>
+    <div class="h-item"><div class="y">2004.11.24</div><div class="t">第一代原型机完成</div><div class="d">那天晚上，我们第一次成功接收到一个「不该存在」的信号。</div></div>
+    <div class="h-item"><div class="y">2005</div><div class="t">SafeBand S1 正式发售</div><div class="d">首批 1,204 台。到今天为止，它们都还在工作。</div></div>
+  </div>
+
+  <h2 class="section-title">媒体评价 <span class="en">PRESS</span></h2>
+  <div class="media">「这可能是我用过最让人安心的设备。它让我觉得，无论我在哪里，都不会被忘记。」<span class="src">— 《河崆晚报》</span></div>
+  <div class="media">「它不只是一款手环，更像是一种承诺：你在这里，我们看见了。」<span class="src">— 《广南科技》</span></div>
+  <div class="media">「我们采访了 100 位用户，所有人都说：自从戴上它，就再也没丢过东西——包括自己。」<span class="src">— 《生活周刊》</span></div>
+
+  <h2 class="section-title">常见问题 <span class="en">FAQ</span></h2>
+  <div class="faq"><b>Q：手环会一直记录我的位置吗？</b><br>A：是的。这样在您消失时，我们才能立刻找到您。</div>
+  <div class="faq"><b>Q：可以关闭定位吗？</b><br>A：不可以。关闭定位等于关闭保护。</div>
+  <div class="faq"><b>Q：如果我不想被记录呢？</b><br>A：我们建议您不要有这样的想法。</div>
+  <div class="faq"><b>Q：手环会在夜里发烫吗？</b><br>A：它会靠近您一点。请不要摘下来。</div>
+  <div class="faq"><b>Q：可以借给朋友用吗？</b><br>A：不建议。手环认人不认卡。</div>
+  <div class="faq"><b>Q：手环丢了怎么办？</b><br>A：它会知道怎么回来。它总是知道。</div>
+  <div class="faq"><b>Q：如果手环突然说话了？</b><br>A：请回答它。不要假装没听见。</div>
+  <div class="faq"><b>Q：我可以卸载这个应用吗？</b><br>A：可以。但应用不会卸载您。</div>
+
+  <div class="weird">我们注意到，您已经在当前位置停留了很久。<br>需要为您报备吗？</div>
+
+  <div class="subscribe">
+    <h3>订阅安全资讯</h3>
+    <p>留下您的邮箱，我们会及时通知您最新的安全动态。我们也会找到您。</p>
+    <div class="row">
+      <input type="text" id="sub-email" placeholder="name@example.com">
+      <button type="button" onclick="alert('您已成功订阅。我们会联系您的。')">订 阅</button>
+    </div>
+  </div>
+
+  <div class="buy-row" style="margin-top:40px;">
+    <button class="buy-btn" type="button" onclick="alert('库存不足，请联系当地经销商。')">立即购买 · ¥ 299</button>
+  </div>
+
+  <p class="weird" style="margin-top:30px;">
+    它记得你每时每刻在哪。<br>
+    它不会让你消失。
+  </p>
+
+  <div style="text-align:center;font-size:11px;color:#aaa;margin-top:50px;line-height:2;">
+    安全终端事业部 · 服务热线 400-2004-1124 · 河崆市高新南路 127 号<br>
+    © 2005 安全终端事业部（虚构）· 本站与任何真实企业无关<br>
+    <a href="index.html" style="color:#999;">← 返回河崆新闻网</a>　·　<a href="../projects.html" style="color:#999;">← 返回个人网站</a>
+  </div>
+
+  <div class="bottom-gap"></div>
+</div>
+
+<script>
+(function () {
+  var weird1 = false, weird2 = false, full = false;
+  var glyphs = "▓▒░█▌▐▄▀■□●○◆◇※≈≠≡∷∝∞∫√∂∆∑∏";
+
+  function buildBed() {
+    var bed = document.getElementById("fs-bed");
+    var line = "我在明亮的地方很安全。";
+    var w = window.innerWidth, h = window.innerHeight;
+    var perLine = Math.ceil(w / 26) + 3;
+    var lines = Math.ceil(h / 23) + 4;
+    var html = "";
+    for (var i = 0; i < lines; i++) {
+      var row = "";
+      for (var j = 0; j < perLine; j++) row += line;
+      html += row + "<br>";
+    }
+    bed.innerHTML = html;
+  }
+  buildBed();
+  window.addEventListener("resize", buildBed);
+
+  function scramble(el, raw, ms) {
+    var id = setInterval(function () {
+      var out = "";
+      for (var i = 0; i < raw.length; i++) {
+        out += Math.random() < 0.3 ? glyphs[Math.floor(Math.random() * glyphs.length)] : raw[i];
+      }
+      el.innerHTML = out;
+    }, 80);
+    setTimeout(function () { clearInterval(id); el.innerHTML = raw; }, ms || 1400);
+  }
+
+  function onScroll() {
+    var h = document.documentElement;
+    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+
+    if (p > 0.28 && !weird1) {
+      weird1 = true;
+      document.body.classList.add("w-weird");
+      var all = document.querySelectorAll(".weird");
+      if (all.length) scramble(all[all.length - 1], all[all.length - 1].innerHTML, 1600);
+    }
+    if (p > 0.5 && !weird2) {
+      weird2 = true;
+      var first = document.querySelector(".weird");
+      if (first) first.style.display = "block";
+    }
+    if (p > 0.8 && !full) {
+      full = true;
+      document.body.classList.add("w-full");
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acct 的个人网站</title>
+<meta name="description" content="Acct · 计算机专业 / 硬件产品 / 独立开发者">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* 首页专属：装饰块位置 */
+  .hero .sup-block.circle { right: 5vw; top: 14vh; }
+  .hero-title .row { display: block; }
+  .hero-title .row.ghost { color: transparent; -webkit-text-stroke: 1.5px var(--fg); opacity: 0.5; }
+  .featured-tag { margin-left: auto; font-size: 11px; letter-spacing: 0.24em; color: var(--fg-dim); align-self: flex-end; }
+</style>
+</head>
+<body data-theme="p5r">
+
+<div id="theme-curtain"></div>
+<div id="scroll-progress"></div>
+
+<header class="topbar">
+  <a class="logo" href="index.html">ACCT</a>
+  <nav class="nav">
+    <a href="index.html" class="active">首页</a>
+    <a href="projects.html">项目</a>
+    <a href="about.html">关于</a>
+    <button class="theme-toggle" type="button" aria-label="切换主题">
+      <span class="icon">◪</span>
+      <span class="label">P5R</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="slash-1"></div>
+    <div class="slash-2"></div>
+    <div class="sup-block circle"></div>
+    <div class="sup-block cross"></div>
+
+    <h1 class="hero-title">
+      <span class="row">ACCT</span>
+      <span class="row ghost">ARCHIVE</span>
+    </h1>
+
+    <div class="hero-sub">
+      <span class="tag">计算机专业</span>
+      <span>硬件产品</span>
+      <span>独立开发者</span>
+    </div>
+
+    <p class="hero-desc">
+      主修计算机科学与技术。会 C 语言、Python，热衷技术创作与网络社区分享。
+      做过 OAT、游戏模组，也写实用小工具——包括一个网卡一键修复工具。
+    </p>
+
+    <div class="scroll-hint">SCROLL</div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============ 精选项目 ============ -->
+  <section class="section" id="featured">
+    <div class="section-head reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">精选项目</h2>
+      <span class="featured-tag">FEATURED WORKS</span>
+    </div>
+
+    <!-- OAT -->
+    <a class="project reveal" href="projects.html#oat">
+      <div class="p-num">01</div>
+      <div>
+        <div class="p-title">OAT · 开源 AI 团队协作</div>
+        <div class="p-desc">
+          从零搭建的开源 AI 智能体团队协作工具，电脑端与手机端联动。
+          多个智能体分工完成任务，支持任务编排与会话管理。
+        </div>
+        <div class="p-stats">
+          <div><b>OPEN</b><em>SOURCE</em></div>
+          <div><b>PC + MOBILE</b><em>双端</em></div>
+        </div>
+        <div class="p-actions">
+          <span class="p-more">查看项目 →</span>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">OPEN SOURCE</span>
+        <div class="thumb-ph">OAT<br>AGENT TEAM</div>
+      </div>
+    </a>
+
+    <!-- L4D2 MC -->
+    <a class="project reveal" href="projects.html#l4d2mc">
+      <div class="p-num">02</div>
+      <div>
+        <div class="p-title">L4D2 MC 建造模式</div>
+        <div class="p-desc">
+          把方块建造玩法带进《求生之路 2》的 Steam 工坊模组。31 种方块、团队建造进度 HUD，
+          支持联机协作建造。
+        </div>
+        <div class="p-stats">
+          <div><b>96%</b><em>好评率</em></div>
+          <div><b>900+</b><em>订阅</em></div>
+          <div><b>370+</b><em>收藏</em></div>
+        </div>
+        <div class="p-actions">
+          <span class="p-more">工坊 →</span>
+          <span class="p-more">视频 →</span>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">MOD</span>
+        <div class="thumb-ph red">L4D2<br>MC BUILD</div>
+      </div>
+    </a>
+
+    <!-- Recycle Trader -->
+    <a class="project reveal" href="projects.html#recycle">
+      <div class="p-num">03</div>
+      <div>
+        <div class="p-title">Recycle Trader · 万能回收商</div>
+        <div class="p-desc">
+          《边缘世界》模组：一个什么都收的万能回收商。支持 Mod 选项配置，
+          已修复价格崩溃与不可交易物品报错。
+        </div>
+        <div class="p-stats">
+          <div><b>97%</b><em>好评率</em></div>
+          <div><b>2000+</b><em>订阅</em></div>
+          <div><b>200+</b><em>收藏</em></div>
+        </div>
+        <div class="p-actions">
+          <span class="p-more">工坊 →</span>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">MOD</span>
+        <div class="thumb-ph green">RECYCLE<br>TRADER</div>
+      </div>
+    </a>
+
+    <!-- 安全终端手环（精选） -->
+    <a class="project reveal" href="news/watch.html" id="safeband">
+      <div class="p-num">04</div>
+      <div>
+        <div class="p-title">安全终端手环 · SafeBand</div>
+        <div class="p-desc">
+          独立产品：实时定位与轨迹记录的个人安全设备。异常自动报备、一键求助，
+          守护每一个「不会消失」的你。
+        </div>
+        <div class="p-stats">
+          <div><b>PRODUCT</b><em>独立产品</em></div>
+          <div><b>2005</b><em>概念设计</em></div>
+        </div>
+        <div class="p-actions">
+          <span class="p-more">产品页面 →</span>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">PRODUCT</span>
+        <div class="thumb-ph">SAFE<br>BAND</div>
+      </div>
+    </a>
+
+    <div class="section-head reveal" style="margin-top:8vh;">
+      <span class="section-num">→</span>
+      <h2 class="section-title" style="font-size:clamp(22px,3vw,38px);">全部项目</h2>
+      <a class="p-more" href="projects.html" style="margin-left:auto;align-self:flex-end;">进入项目库 →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>
+    <div class="big">ACCT</div>
+    <div style="margin-top:10px;">计算机专业 · 硬件产品 · 独立开发者</div>
+  </div>
+  <div style="text-align:right;line-height:2;">
+    <div>© 2026 Acct · 本站维护于 <span class="secret" data-archive-link>2004</span>–2005</div>
+    <div><a href="https://github.com/AceTaffer" target="_blank" rel="noopener">GitHub</a> · <a href="about.html">关于</a></div>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

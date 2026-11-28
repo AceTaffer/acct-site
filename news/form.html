@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>失踪人口普查表 · 河崆市统计局</title>
+<link rel="stylesheet" href="news.css?v=3">
+<style>
+  body { background: #efece4; padding: 40px 12px; }
+  .topbar-simple { text-align: center; font-size: 12px; color: #888; margin-bottom: 20px; }
+  .topbar-simple a { color: #1a4f9c; }
+  .paper-note { text-align: center; font-size: 11px; color: #999; margin-top: 22px; line-height: 2; }
+</style>
+</head>
+<body>
+
+<div class="paper">
+  <h2>河崆市失踪人口普查表</h2>
+  <div class="sub">潭广南省河崆市统计局 · 2004 年度 · 编号 HK-2004-1101</div>
+
+  <p style="font-size:12px;color:#666;line-height:2;margin-bottom:18px;">
+    尊敬的市民：<br>
+    为配合本市失踪人口统计工作，请如实填写以下问卷。本表信息将严格保密，
+    仅用于内部统计。填写完成后请提交，我们会与您确认登记状态。
+  </p>
+
+  <form id="survey-form">
+    <div class="q-row"><label>（1）你叫张明华吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（2）你叫李飞翔吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（3）你叫</label><input type="text" id="f-name" placeholder="你的名字"><label>吗？</label></div>
+    <div class="q-row"><label>（4）你住在河崆市吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（5）你住在</label><input type="text" id="f-addr" placeholder="你的住址"><label>吗？</label></div>
+    <div class="q-row"><label>（6）你住在乌鲁木齐吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（7）你是男（女）人吗？</label><input type="text" placeholder="男 / 女"></div>
+    <div class="q-row"><label>（8）你是医生吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（9）这房间有灯吗？</label><input type="text" placeholder="有 / 没有"></div>
+    <div class="q-row"><label>（10）门是关着的吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（11）这是旅馆吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（12）这是医院吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（13）你穿着红睡衣吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（14）纸能在火中燃烧吗？</label><input type="text" placeholder="能 / 不能"></div>
+    <div class="q-row"><label>（15）3 月比 6 月先来吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（16）香蕉不剥皮就能吃吗？</label><input type="text" placeholder="能 / 不能"></div>
+    <div class="q-row"><label>（17）7 月份下雪吗？</label><input type="text" placeholder="下 / 不下"></div>
+    <div class="q-row"><label>（18）马比狗大吗？</label><input type="text" placeholder="是 / 否"></div>
+    <div class="q-row"><label>（19）你用斧子割草吗？</label><input type="text" placeholder="用 / 不用"></div>
+    <div class="q-row"><label>（20）你是失踪人口吗？</label><input type="text" placeholder="是 / 否"></div>
+
+    <div class="submit-row">
+      <button class="submit-btn" type="submit">提 交</button>
+    </div>
+    <div class="msg" id="msg">该失踪人口已在记录中，请重试。</div>
+  </form>
+
+  <div class="paper-note">
+    河崆市统计局 · 失踪人口普查办公室<br>
+    本表长期有效 · 请勿在深夜填写
+  </div>
+</div>
+
+<div class="topbar-simple">
+  <a href="index.html">← 返回河崆新闻网</a>　·　<a href="missing.html">寻人启事</a>
+</div>
+
+<script>
+  // 提交：保存名字 + 永远失败
+  document.getElementById("survey-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    if (name) {
+      try { localStorage.setItem("hekou-missing-name", name); } catch (err) {}
+    }
+    var msg = document.getElementById("msg");
+    msg.classList.add("on");
+    // 轻微抖动，增强不安感
+    var paper = document.querySelector(".paper");
+    paper.style.transition = "transform .08s";
+    var t = 0;
+    var shake = setInterval(function () {
+      paper.style.transform = t % 2 === 0 ? "translateX(2px)" : "translateX(-2px)";
+      t++;
+      if (t > 5) { clearInterval(shake); paper.style.transform = "none"; }
+    }, 60);
+  });
+</script>
+</body>
+</html>

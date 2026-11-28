@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>河崆新闻网 · 首页</title>
+<meta name="description" content="河崆新闻网——本地新闻、财经、社会、生活资讯">
+<link rel="stylesheet" href="news.css?v=3">
+</head>
+<body>
+
+<div id="scanlines"></div>
+<div id="whisper">你还在吗</div>
+
+<div class="wrap">
+
+  <!-- ===== 顶部灰条 ===== -->
+  <div class="topbar">
+    <div class="row">
+      <span class="date">2005年5月22日 星期日</span>
+      <form onsubmit="return quickLogin(event)">
+        <label>代号</label><input type="text" id="q-user" placeholder="">
+        <label>密码</label><input type="password" id="q-pass">
+        <button class="btn" type="submit">登录</button>
+      </form>
+      <div class="links">
+        <a href="form.html" class="hot">免费邮箱</a>
+        <a href="javascript:alert('企业邮箱服务暂不可用。')">企业邮箱</a>
+        <span class="searchbar">
+          搜索
+          <input type="text" style="width:110px;border:1px solid #999;padding:1px 4px;font-size:12px;">
+          <select><option>新闻全文</option><option>新闻标题</option></select>
+          <button class="btn" type="button" onclick="alert('搜索服务维护中。')">搜索</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 站名 ===== -->
+  <div class="masthead">
+    <div class="site-name">河崆新闻网 <span class="en">HEKONG NEWS</span></div>
+    <div class="slogan">立足河崆 · 面向广南 · 真实、及时、可靠</div>
+  </div>
+
+  <!-- ===== 导航 ===== -->
+  <div class="navbar">
+    <div class="inner">
+      <a href="index.html" class="on">首 页</a>
+      <a href="javascript:alert('该栏目已停止更新。')">新 闻</a>
+      <a href="javascript:alert('该栏目已停止更新。')">财 经</a>
+      <a href="javascript:alert('该栏目已停止更新。')">科 技</a>
+      <a href="javascript:alert('该栏目已停止更新。')">社 会</a>
+      <a href="missing.html">寻人启事</a>
+    </div>
+  </div>
+
+  <!-- ===== 跑马灯：归档通知 ===== -->
+  <div class="marquee-bar">
+    <marquee scrollamount="3">
+      <a href="../archive/index.html">◆ 关于 2005 年度个人资料归档的通知（点击查看）</a>
+      　◆ 本市失踪人口普查正在进行，请广大市民配合填写
+      　◆ 请广大市民注意夜间出行安全，避免单独前往偏僻路段
+      　◆ 第十一号台风「白鹿」将于本周末影响广南沿海
+    </marquee>
+  </div>
+
+  <!-- ===== 头条 ===== -->
+  <div class="headline">
+    <div>
+      <div class="led-box">
+        <div class="led-text" id="led-text">
+          <span class="red">提示：其他乘客</span><span class="white">，如您乘坐</span><br>
+          <span class="red">「河崆」</span><span class="white">的出租车</span><br>
+          <span class="red">请前往专属停车点</span><br>
+          <span class="white">（图示位置）</span><span class="red">载客</span><br>
+          <span class="red">夜间请勿在此停留</span><br>
+          <span class="white">2004.11.24</span>
+        </div>
+        <div class="led-caption">河崆市客运管理处 · 电子公告屏</div>
+      </div>
+    </div>
+    <div>
+      <a href="javascript:void(0)" class="main-title">河崆市交通新规：规定出租车专属停车点</a>
+      <p class="main-sub">
+        本网讯 为规范客运秩序、缓解城区拥堵，河崆市交通局于本月起实施出租车专用停靠新规。
+        新规明确：出租车只能在图示专用停车点载客，其余路段即停即走，不得超过 30 秒。
+        违者将处以罚款并记入诚信档案。<br><br>
+        图为河崆市客运管理处于站点设置的电子公告屏。该屏幕将在夜间滚动播放安全提示——「夜间请勿在此停留」。
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== 手写新闻：三栏 ===== -->
+  <div class="portal-cols">
+    <div class="portal-box">
+      <h3>■ 要 闻 <span class="more">更多 &gt;&gt;</span></h3>
+      <ul>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">2004 年全球气候进入新格局</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">21 世纪经济报道：经济增长稳步进行</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">新民周刊组稿：堪州巨变——「双面绣」的城市魅力</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">《经济政策》杂志封面文章：美利加交易所完美风暴</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">广南省人民政府发布通告，提醒市民注意室外活动安全</a></li>
+        <li><span class="time">05-22</span><a href="javascript:void(0)">河崆市交通新规，规定出租车专属停车点</a></li>
+        <li><span class="time">05-22</span><a class="normal-title" href="form.html">市统计局：关于配合填写失踪人口普查表的通知</a><a class="creep-title" href="form.html">市统计局：请配合填写失踪人口普查表（最后一次通知）</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">河崆市邻县发生不明疫情，已封锁相关区域</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">堪州就爆炸事件向美利加提出指控</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">白水峰登山意外：遇难者身份仍在核实</a></li>
+      </ul>
+    </div>
+
+    <div class="portal-box">
+      <h3>■ 国内新闻 <span class="more">更多 &gt;&gt;</span></h3>
+      <ul>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">广南高速发生连环追尾，拥堵持续 6 小时</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">广南省宁川县原县长受审，查出巨额财产</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">广南省工商局叫停美容院违规促销</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">专家：河崆市流动人口超百万，管理难度加大</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">河崆火车站破获盗窃团伙，3 人被捕</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">禾丰省工人在外务工遭遇欠薪，使馆介入</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">广南省高检：半年内清理历年积案</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">白水县矿井事故：3 人遇难，2 人被困</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">临江市大客车与货车相撞，2 人受伤</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">河崆籍维和士兵完成任务回国</a></li>
+      </ul>
+    </div>
+
+    <div class="portal-box">
+      <h3>■ 国际新闻 <span class="more">更多 &gt;&gt;</span></h3>
+      <ul>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">开罗发生爆炸，一组织宣称负责</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">智利潜艇演习失联，13 人已获救</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">俄外长警告美利加：勿干涉地区事务</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">中东停火谈判重启，双方分歧仍大</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">美利加拟减少对邻国粮食援助</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">两国首脑将于年内互访</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">国际组织将召开紧急会议</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">科学家称克隆人类研究取得进展，引发伦理争议</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">美利加在中亚推行新政策，引发关注</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">欧洲多国联合打击跨国犯罪</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 手写新闻：双栏 ===== -->
+  <div class="portal-two">
+    <div class="portal-box">
+      <h3>■ 财经 · 科技 · 体育 · 汽车 <span class="more">更多 &gt;&gt;</span></h3>
+      <ul>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">央行官员谈汇率改革：将保持基本稳定</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">新股发行重新启动，市场反应平稳</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">河崆网通与联通完成业务整合</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">手机卡分离方案推迟，运营商称技术原因</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">某品牌笔记本电池召回，涉 5 万台</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">广南队主场获胜，球迷欢庆</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">F1 大奖赛落幕，冠军车队庆祝</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">新款音乐播放器发布，售价 1999 元</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">彩电价格战：CRT 电视跌破 1000 元</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">国内 PC 厂商发布新款笔记本</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">低价笔记本上市，配置引发讨论</a></li>
+        <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">《经济政策》杂志：美利加交易所完美风暴（续）</a></li>
+      </ul>
+    </div>
+
+    <div class="portal-box">
+      <h3>■ 娱乐 · 社会 <span class="more">更多 &gt;&gt;</span></h3>
+      <ul>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">《星战前传》系列新作上映，票房火爆</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">歌星周某上海演唱会取消，粉丝不满</a></li>
+        <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">女演员李某出演新剧，收视率高</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">希望工程：一所小学落成</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">河崆学生获海外名校录取</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">某地破获「换妻俱乐部」案件，7 人被捕</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">女教师举报学校违规，引发关注</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">19 岁男孩深夜坠楼，警方介入调查</a></li>
+        <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">河崆吴师傅：夜班出租车司机的故事</a></li>
+        <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">河崆啤酒节：一男子醉倒路边</a></li>
+        <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">宠物医院：一只狗被误切左腿，主人索赔</a></li>
+        <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">「曾哥」走红网络，引发讨论</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 右侧广告（少量） + JS 补充新闻 ===== -->
+  <div class="news-layout">
+    <aside class="ad-left">
+      <div class="ad"><div class="ad-tag">公告</div><div class="ad-title">失踪人口普查表</div><div style="color:#666;font-size:10.5px;">市统计局温馨提示<br>请全市居民配合填写</div><a href="form.html" style="font-size:11px;color:#003399;">现在填写 →</a></div>
+      <div class="ad"><div class="ad-tag">公告</div><div class="ad-title" style="color:#cc0000">寻人启事</div><div style="color:#666;font-size:10.5px;">河崆市公安局协查<br>20 位失踪者等待辨认</div><a href="missing.html" style="font-size:11px;color:#003399;">点击查看 →</a></div>
+<div class="ad"><div class="ad-tag">广告</div><div class="ad-title" style="color:#cc0000">安全终端手环</div><div style="color:#666;font-size:10.5px;">实时定位 · 轨迹记录<br>守护每一个不会消失的你</div><div class="blink" style="margin-top:2px;">点 击 查 看</div><a href="watch.html" style="font-size:11px;color:#003399;">了解详情 →</a></div>
+      <div class="ad"><div class="ad-tag">广告</div><div class="ad-title">古董收购</div><div style="color:#666;font-size:10.5px;">高价回收老物件<br>照片、信件、旧磁盘</div><a href="javascript:alert('请联系当地经销商。')" style="font-size:11px;color:#003399;">了解详情 →</a></div>
+      <div class="ad"><div class="ad-tag">广告</div><div class="ad-title">河崆心理咨询中心</div><div style="color:#666;font-size:10.5px;">免费心理测试<br>你还记得昨天的自己吗？</div><a href="javascript:alert('预约名额已满。')" style="font-size:11px;color:#003399;">立即预约</a></div>
+      <div class="ad"><div class="ad-tag">广告</div><div class="ad-title" style="color:#666">河崆房产·现房发售</div><div style="color:#666;font-size:10.5px;">三室两厅 首付 3 万起<br>错过再等十年</div><a href="javascript:alert('该广告已下架。')" style="font-size:11px;color:#003399;">了解详情 →</a></div>
+    </aside>
+
+    <div class="news-main">
+      <div class="news-section" style="border-bottom:2px solid #003399;margin-bottom:12px;">
+        <h3>■ 体育新闻 <span class="more">更多 &gt;&gt;</span></h3>
+        <ul>
+          <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">雨战：小将爆冷击败名将</a></li>
+          <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">中甲：河崆队主场 1-0 获胜</a></li>
+          <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">文体明星赛：河崆队获支持</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">中超：河崆 1-0 战胜临江</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">中超：禾丰 1-0 战胜白水</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">足球：补时绝杀，河崆 3-1 获胜</a></li>
+          <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">省运会：河崆代表团暂列第三</a></li>
+          <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">篮球：广南队季后赛首战告捷</a></li>
+        </ul>
+      </div>
+
+      <div class="news-section" style="margin-bottom:12px;">
+        <h3>■ 科技新闻 <span class="more">更多 &gt;&gt;</span></h3>
+        <ul>
+          <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">游戏学院：16 名学员集体退学</a></li>
+          <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">国内网聊平台上线，注册破百万</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">微软发布新版操作系统预览</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">国内搜索市场格局变化，新入局者挑战</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">宽带资费下调，普及率提升</a></li>
+          <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">数码相机销量首次超过胶卷相机</a></li>
+          <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">国产手机品牌崛起，市场份额回升</a></li>
+          <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">互联网用户突破一亿，专家谈隐私保护</a></li>
+        </ul>
+      </div>
+
+      <div class="news-section">
+        <h3>■ 社会新闻 <span class="more">更多 &gt;&gt;</span></h3>
+        <ul>
+          <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">河崆一男子与保安纠纷，掏出刀具被制伏</a></li>
+          <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">美容产品广告涉嫌夸大，遭投诉</a></li>
+          <li><span class="time">05-22</span><a href="javascript:alert('该新闻页面已归档。')">河崆大学校园内发生交通事故，2 人受伤</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">少年口角引发斗殴，1 人受伤</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">按摩室被查：涉嫌违规经营</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">摩托车撞护栏，女乘客重伤</a></li>
+          <li><span class="time">05-21</span><a href="javascript:alert('该新闻页面已归档。')">中学图书管理员与校长冲突，被处分</a></li>
+          <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">夫妻争吵，妻子离家出走</a></li>
+          <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">少女离家出走，家人急寻</a></li>
+          <li><span class="time">05-20</span><a href="javascript:alert('该新闻页面已归档。')">河崆市民：夜间楼道总有脚步声，物业称将排查</a></li>
+        </ul>
+      </div>
+
+      <!-- JS 补充的新闻（越来越怪） -->
+      <div class="news-section creepy">
+        <h3>■ 更多新闻 <span class="more">更多 &gt;&gt;</span></h3>
+        <ul id="more-list"></ul>
+      </div>
+    </div>
+
+    
+  </div>
+
+  <!-- ===== 底部 ===== -->
+  <div class="extra-links">
+    <a href="missing.html">◆ 寻 人 启 事（共 20 条）</a>
+    <a href="form.html">◆ 失踪人口普查表</a>
+    <span class="odd">◆ 河崆市失踪人口统计：1,204 人</span>
+    <span class="odd glitch">◆ 正在统计：1,205 人</span>
+  </div>
+
+  <div style="text-align:center;font-size:11px;color:#999;padding:20px 0 30px;line-height:2;">
+    © 2001–2005 河崆新闻网 · 未经授权禁止转载<br>
+    备案号：广南ICP备 20050124 号 · 本站已通过「安全网站」认证<br>
+    <span style="color:#bbb;">如果您在浏览过程中感到不适，请立刻关闭本页。</span>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 顶部快捷登录
+// ============================================================
+function quickLogin(e) {
+  e.preventDefault();
+  var u = document.getElementById("q-user").value.trim();
+  var p = document.getElementById("q-pass").value.trim();
+  if (p === "20041124" && u) {
+    localStorage.setItem("hekou-missing-name", u);
+    location.href = "truth.html";
+  } else {
+    alert("代号或密码错误。");
+  }
+  return false;
+}
+
+// ============================================================
+// 「更多新闻」生成（约 900+ 条，越往后越怪）
+// ============================================================
+(function () {
+  var CITIES = ["河崆","广南","堪州","美利加","宁川","平湖","云山","北岭","临江","丰台","海阳","南浦","清河","安化","禾丰","白水"];
+  var ORGS = ["市政府","市统计局","市交通局","市气象局","市教育局","市卫健委","市公安局","市财政局","市民政局","市环保局","市住建局","市文旅局"];
+  var EVENTS = [
+    "召开年度工作会议","发布最新统计数据","开展专项整治行动","启动新项目建设","完成年度目标任务",
+    "举行公开听证会","发布重要天气预警","组织应急演练","推进老旧小区改造","开展安全生产检查",
+    "发布消费提示","通报本月经济数据","举办招商引资洽谈会","启动冬季供暖准备","开展食品安全抽检",
+    "发布交通出行提示","完成道路维修工程","开展垃圾分类试点","发布人才引进政策","举办全民健身活动",
+    "通报安全生产情况","公布年度预算","启动旧城改造","开展物价检查","发布文明出行倡议"
+  ];
+  var PEOPLE = ["李明","王强","张华","刘洋","陈静","赵磊","周敏","吴刚","郑爽","孙丽"];
+  var QUOTES = [
+    "表示将进一步加强管理","强调要确保群众安全","呼吁市民提高警惕","称相关情况正在核实",
+    "对事件表示高度关注","要求相关部门限期整改","提醒市民不信谣不传谣","表示将依法处理"
+  ];
+  var WEIRD = [
+    "市民反映夜间听到敲门声，开门后无人",
+    "多名失踪者户籍档案出现「多页」，原因不明",
+    "本年度失踪人口统计「高于往年」，官方称正在核实",
+    "某路段监控连续三夜拍到同一人",
+    "一位女士报警称「家里多了一个人」",
+    "失踪者名单中出现「已注销」的姓名",
+    "市民称在镜子里看到「晚了一秒」的自己",
+    "多户居民反映「门锁被动过」，痕迹不明",
+    "维修员：多处摄像头同时「看不见」了两分钟",
+    "社区干部称「有人住在这里，但从未登记」",
+    "多位市民称收到同一号码的未接来电",
+    "失踪者家属称「他昨天回来过」，但监控无记录",
+    "派出所接报：一个孩子报警称「爸爸在衣柜里」",
+    "居民称楼道上多了一扇「不存在的门」",
+    "出租车司机称「后座不是我带来的人」",
+    "一位老人反复询问「今天是几号」，已持续三天"
+  ];
+  var HORROR = [
+    "别开门。","它在数你。","门后有…","你还在吗。","回来。","我们记得你。",
+    "不要往下看了。","你已经被记录了。","那张照片里的人是你。","它不是你的影子。",
+    "我们注意到你在往下滑。","我们什么都注意到。","别转身。","让我们进来。"
+  ];
+  var GARBLE = ["濡堝涓嶈浜�，澶辫釜浜哄彛鏄叏閮�","縺ゅ側縺ｯ��","/////","▓▒░█","ERR_404_UNKNOWN","[数据损坏]"];
+
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function randTime() { return "05-" + pad(1 + Math.floor(Math.random() * 21)); }
+
+  var TOTAL = 980; // 补充条数（+手写 ~90 = 1070+）
+  var out = "";
+  for (var i = 0; i < TOTAL; i++) {
+    var ratio = i / TOTAL;
+    var title = "", cls = "";
+    if (ratio > 0.94) {
+      title = Math.random() < 0.5 ? pick(HORROR) : pick(GARBLE);
+      cls = ' class="glitch-row"';
+    } else if (ratio > 0.86) {
+      var r = Math.random();
+      title = r < 0.4 ? pick(HORROR) : (r < 0.75 ? pick(CITIES) + "：" + pick(WEIRD) : pick(GARBLE));
+      cls = ' class="glitch-row"';
+    } else if (ratio > 0.7) {
+      title = Math.random() < 0.7 ? pick(CITIES) + "：" + pick(WEIRD) : pick(CITIES) + "市" + pick(ORGS) + "：" + pick(EVENTS) + "（已更正）";
+    } else if (ratio > 0.45) {
+      title = Math.random() < 0.35 ? pick(CITIES) + "：" + pick(WEIRD) : pick(CITIES) + "市" + pick(ORGS) + "：" + pick(EVENTS);
+    } else {
+      var r2 = Math.random();
+      if (r2 < 0.5) title = pick(CITIES) + "市" + pick(ORGS) + "：" + pick(EVENTS);
+      else if (r2 < 0.75) title = pick(PEOPLE) + "：" + pick(QUOTES);
+      else title = pick(CITIES) + "至" + pick(CITIES) + "高速" + pick(["正式通车","临时封闭","增设服务区","完成改造"]);
+    }
+    out += '<li><span class="time">' + randTime() + '</span><a' + cls + ' href="javascript:alert(\'该新闻页面已归档。\')">' + title + "</a></li>";
+  }
+  var list = document.getElementById("more-list");
+  if (list) list.innerHTML = out;
+  window.__hekouTotal = TOTAL;
+
+  // ============================================================
+  // 滚动渐怪
+  // ============================================================
+  var stages = [
+    { at: 0.18, cls: "s-dim" },
+    { at: 0.34, cls: "s-creep" },
+    { at: 0.48, cls: "s-darker" },
+    { at: 0.60, cls: "s-scan" },
+    { at: 0.72, cls: "s-dark" },
+    { at: 0.86, cls: "s-whisper" }
+  ];
+  var whispers = ["你还在吗", "别往下看了", "回来", "我们记得你", "你已经被记录了"];
+  var ledCreepy = false;
+
+  function onScroll() {
+    var h = document.documentElement;
+    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    stages.forEach(function (s) { if (p >= s.at) document.body.classList.add(s.cls); });
+
+    if (p >= 0.72 && !ledCreepy) {
+      var led = document.getElementById("led-text");
+      if (led) {
+        ledCreepy = true;
+        led.classList.add("creepy");
+        led.textContent = "濡堝涓嶈浜�，澶辫釜浜哄彛鏄叏閮�  //  2004 11 24";
+      }
+    }
+    if (p >= 0.86) {
+      var w = document.getElementById("whisper");
+      if (w) {
+        var idx = Math.min(whispers.length - 1, Math.floor((Date.now() / 3000) % whispers.length));
+        if (w.dataset.i !== String(idx)) { w.dataset.i = String(idx); w.textContent = whispers[idx]; }
+      }
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

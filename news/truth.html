@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>失踪人口档案 · 河崆市公安局</title>
+<link rel="stylesheet" href="news.css?v=3">
+<style>
+  body { background: #0d0d0d; color: #bdbdbd; }
+  .truth-wrap { max-width: 680px; margin: 8vh auto; padding: 0 16px; }
+  .truth-card { border: 2px solid #b00000; background: #111; padding: 26px 30px; }
+  .truth-card h1 { color: #d90000; }
+  .truth-card .tr-sub { color: #666; }
+  .truth-table td { border-bottom: 1px dotted #333; }
+  .truth-table td.k { color: #777; }
+  .truth-table td.v { color: #ddd; }
+  .truth-table td.v.red { color: #d90000; }
+  .back { display: block; text-align: center; margin-top: 24px; color: #666; font-size: 12px; letter-spacing: 2px; }
+  .back:hover { color: #d90000; }
+</style>
+</head>
+<body>
+
+<div class="truth-wrap">
+  <div class="truth-card">
+    <h1>失踪人口档案</h1>
+    <div class="tr-sub">HEKONG POLICE · MISSING PERSON FILE · NO. HK-20</div>
+
+    <table class="truth-table">
+      <tr><td class="k">代号 / 姓名</td><td class="v red" id="t-name">—</td></tr>
+      <tr><td class="k">性别 / 年龄</td><td class="v">不详</td></tr>
+      <tr><td class="k">失踪日期</td><td class="v red">2004 年 11 月 24 日</td></tr>
+      <tr><td class="k">最后出现位置</td><td class="v">本网站</td></tr>
+      <tr><td class="k">照片</td><td class="v" style="color:#777;">图像损坏（无法显示）</td></tr>
+      <tr><td class="k">个人履历</td><td class="v">不详</td></tr>
+      <tr><td class="k">备注</td><td class="v">此人一直在寻找自己。</td></tr>
+    </table>
+
+    <p style="font-size:12px;color:#888;line-height:2;margin-top:22px;">
+      你终于找到了自己的档案。<br>
+      只是现在，档案里写着你的名字。
+    </p>
+
+    <a class="back" href="../index.html">← 离开这片档案</a>
+  </div>
+</div>
+
+<div id="blackout"><div class="last">你已经被记录了。</div></div>
+
+<script>
+  // 填入玩家的名字
+  (function () {
+    var n = "—";
+    try { n = localStorage.getItem("hekou-missing-name") || "—"; } catch (e) {}
+    document.getElementById("t-name").textContent = n;
+  })();
+  // 10 秒后渐黑
+  setTimeout(function () {
+    document.getElementById("blackout").classList.add("on");
+  }, 10000);
+  document.getElementById("blackout").addEventListener("click", function () {
+    location.href = "../index.html";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+/* ============================================================
+   Acct 的个人网站 · 核心样式
+   双主题：P5R（红黑锐利） ↔ 至上主义（马列维奇几何）
+   ============================================================ */
+
+:root {
+  --font-sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-serif: "SimSun", "Songti SC", Georgia, serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- P5R 主题（默认） ---------- */
+body[data-theme="p5r"] {
+  --bg: #0a0a0a;
+  --bg-alt: #131313;
+  --fg: #f5f2ea;
+  --fg-dim: #8f8b80;
+  --accent: #d90000;
+  --accent-2: #ff2a2a;
+  --paper: #e8e4d8;
+  --line: rgba(245, 242, 234, 0.14);
+  --card: #111111;
+  --skew: -3deg;
+}
+
+/* ---------- 至上主义主题 ---------- */
+body[data-theme="suprematist"] {
+  --bg: #f0ede4;
+  --bg-alt: #e6e2d6;
+  --fg: #111111;
+  --fg-dim: #6d6a62;
+  --accent: #c8102e;
+  --accent-2: #1a1a1a;
+  --paper: #f7f4ec;
+  --line: rgba(17, 17, 17, 0.16);
+  --card: #eae6da;
+  --skew: 0deg;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+  transition: background 0.55s var(--ease-out), color 0.55s var(--ease-out);
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ============================================================
+   主题切换过渡幕
+   ============================================================ */
+#theme-curtain {
+  position: fixed;
+  inset: 0;
+  background: var(--accent);
+  z-index: 9999;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+#theme-curtain.play {
+  animation: curtain 0.62s var(--ease-out) forwards;
+}
+@keyframes curtain {
+  0% { transform: scaleX(0); transform-origin: left; }
+  45% { transform: scaleX(1); transform-origin: left; }
+  55% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* ============================================================
+   顶部导航
+   ============================================================ */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 4vw;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.5s var(--ease-out);
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.22em;
+  font-style: italic;
+  position: relative;
+  padding: 2px 10px;
+}
+.logo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: skewX(var(--skew));
+  z-index: -1;
+  transition: transform 0.35s var(--ease-spring);
+}
+.logo:hover::before { transform: skewX(var(--skew)) scaleX(1.08); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+.nav a {
+  padding: 8px 14px;
+  position: relative;
+  color: var(--fg-dim);
+  transition: color 0.2s;
+}
+.nav a:hover, .nav a.active { color: var(--fg); }
+.nav a:hover::after, .nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 14px; right: 14px; bottom: 2px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  margin-left: 12px;
+  border: 1.5px solid var(--fg);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out);
+}
+.theme-toggle:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.theme-toggle .icon { display: inline-block; transform: rotate(0deg); transition: transform 0.5s var(--ease-spring); }
+body[data-theme="suprematist"] .theme-toggle .icon { transform: rotate(180deg); }
+
+/* ============================================================
+   Hero（首页大横条）
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12vh 6vw 8vh;
+  overflow: hidden;
+}
+
+/* 大斜切横条（P5R 核心元素） */
+.hero .slash-1 {
+  position: absolute;
+  left: -10vw; right: 30vw;
+  top: 34%;
+  height: 13vh;
+  background: var(--accent);
+  transform: rotate(-4deg);
+  transform-origin: left center;
+  z-index: 0;
+  opacity: 0.92;
+}
+body[data-theme="suprematist"] .hero .slash-1 {
+  transform: none;
+  top: 26%;
+  height: 9vh;
+  left: 0; right: 42vw;
+  background: var(--accent);
+  opacity: 1;
+}
+.hero .slash-2 {
+  position: absolute;
+  left: 42vw; right: -10vw;
+  top: 52%;
+  height: 7vh;
+  background: var(--fg);
+  transform: rotate(-4deg);
+  transform-origin: left center;
+  z-index: 0;
+  opacity: 0.9;
+}
+body[data-theme="suprematist"] .hero .slash-2 {
+  transform: none;
+  background: var(--fg);
+  top: 38%;
+  height: 2.5vh;
+  left: 0; right: 20vw;
+}
+
+/* 至上主义装饰块 */
+.sup-block { position: absolute; z-index: 0; pointer-events: none; }
+.sup-block.circle {
+  width: 26vmin; height: 26vmin;
+  border-radius: 50%;
+  background: var(--accent);
+  right: 6vw; top: 16vh;
+  opacity: 0.9;
+  transition: all 0.6s var(--ease-out);
+}
+.sup-block.cross {
+  width: 16vmin; height: 16vmin;
+  right: 18vw; top: 56vh;
+  opacity: 0.85;
+}
+.sup-block.cross::before,
+.sup-block.cross::after {
+  content: "";
+  position: absolute;
+  background: var(--fg);
+}
+.sup-block.cross::before { left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; }
+.sup-block.cross::after { top: 50%; left: 0; right: 0; height: 3px; margin-top: -1.5px; }
+body[data-theme="p5r"] .sup-block { opacity: 0.14; }
+body[data-theme="p5r"] .sup-block.circle { right: 4vw; top: 12vh; }
+
+/* 名字 */
+.hero-title {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(72px, 17vw, 240px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.hero-title .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--fg);
+}
+body[data-theme="suprematist"] .hero-title { font-style: normal; letter-spacing: 0.06em; }
+
+.hero-sub {
+  position: relative;
+  z-index: 2;
+  margin-top: 3.2vh;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: clamp(13px, 1.6vw, 20px);
+  letter-spacing: 0.3em;
+  color: var(--fg);
+}
+.hero-sub .tag {
+  background: var(--accent);
+  color: #fff;
+  padding: 5px 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: skewX(var(--skew));
+}
+body[data-theme="suprematist"] .hero-sub .tag { transform: none; }
+
+.hero-desc {
+  position: relative;
+  z-index: 2;
+  margin-top: 2.4vh;
+  max-width: 560px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--fg-dim);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 4vh;
+  left: 6vw;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--fg-dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+.scroll-hint::before {
+  content: "";
+  width: 34px; height: 1px;
+  background: var(--accent);
+  animation: hint-line 1.8s infinite var(--ease-out);
+}
+@keyframes hint-line {
+  0% { transform: scaleX(0); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: left; }
+  51% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* ============================================================
+   通用区块
+   ============================================================ */
+.section { padding: 14vh 6vw; position: relative; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 7vh;
+}
+.section-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  font-style: italic;
+}
+.section-title {
+  font-size: clamp(34px, 5.5vw, 72px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+body[data-theme="suprematist"] .section-title { font-style: normal; }
+
+/* ============================================================
+   项目卡片（大横条）
+   ============================================================ */
+.project {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px 1fr 300px;
+  gap: 3vw;
+  align-items: center;
+  padding: 4.5vh 2.4vw;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.35s var(--ease-out);
+}
+.project:last-child { border-bottom: 1px solid var(--line); }
+
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateX(-101%);
+  transition: transform 0.45s var(--ease-out);
+  z-index: 0;
+}
+.project:hover::before { transform: translateX(0); }
+.project:hover { color: #fff; }
+.project:hover .p-num,
+.project:hover .p-desc,
+.project:hover .p-stats em { color: #fff; }
+.project:hover .p-more { border-color: #fff; color: #fff; }
+.project > * { position: relative; z-index: 1; }
+
+.p-num {
+  font-size: 13px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  transition: color 0.3s;
+}
+.p-title {
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+body[data-theme="suprematist"] .p-title, body[data-theme="suprematist"] .p-num { font-style: normal; }
+.p-desc {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--fg-dim);
+  max-width: 640px;
+  transition: color 0.3s;
+}
+.p-stats {
+  display: flex;
+  gap: 22px;
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.p-stats b { font-size: 17px; font-weight: 900; display: block; font-style: italic; }
+.p-stats em { color: var(--fg-dim); font-style: normal; font-size: 10px; letter-spacing: 0.14em; transition: color 0.3s; }
+
+/* 预览图 */
+.p-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--line);
+  transition: transform 0.45s var(--ease-out);
+  background: var(--bg-alt);
+}
+.p-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out), filter 0.4s;
+  filter: grayscale(0.2) contrast(1.05);
+}
+.project:hover .p-thumb { transform: scale(1.03) rotate(-1deg); }
+.project:hover .p-thumb img { transform: scale(1.08); filter: grayscale(0) contrast(1.1); }
+
+.p-thumb .badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 4px 9px;
+  z-index: 2;
+}
+.p-thumb .badge.dev { background: var(--fg); color: var(--bg); }
+
+/* 卡片底部操作 */
+.p-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.p-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  transition: all 0.25s;
+}
+.p-more:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.project:hover .p-more:hover { background: #fff; color: var(--accent); border-color: #fff; }
+
+/* ============================================================
+   About · 档案卷宗风
+   ============================================================ */
+.dossier {
+  background: var(--paper);
+  color: #1a1a1a;
+  padding: 8vh 5vw;
+  position: relative;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  transform: rotate(-0.4deg);
+}
+.dossier::before {
+  content: "CONFIDENTIAL / 机密";
+  position: absolute;
+  top: 26px; right: 30px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  padding: 4px 10px;
+  transform: rotate(2deg);
+}
+.dossier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 14px;
+  margin-bottom: 3.5vh;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dossier-title { font-size: clamp(22px, 3vw, 34px); font-weight: 900; letter-spacing: 0.04em; }
+.dossier-meta { font-family: var(--font-mono); font-size: 10px; color: #666; letter-spacing: 0.08em; text-align: right; line-height: 1.9; }
+.dossier-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4vw;
+}
+.dossier h4 {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+}
+.dossier p { font-size: 13px; line-height: 2; color: #333; margin-bottom: 14px; }
+.dossier .kv { font-family: var(--font-mono); font-size: 11.5px; line-height: 2.2; }
+.dossier .kv span { color: #888; display: inline-block; width: 92px; }
+
+/* 技能列表 */
+.skill-bars { margin-top: 8px; }
+.skill-row { margin-bottom: 16px; }
+.skill-name { display: flex; justify-content: space-between; font-size: 11.5px; font-family: var(--font-mono); margin-bottom: 6px; }
+.skill-bar { height: 6px; background: #d8d2c2; position: relative; overflow: hidden; }
+.skill-bar i {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: var(--accent);
+  width: 0;
+  transition: width 1.2s var(--ease-out);
+}
+
+/* 时间线 */
+.timeline { position: relative; margin-top: 6vh; }
+.timeline::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #1a1a1a; opacity: 0.15; }
+.tl-item { position: relative; padding-left: 34px; padding-bottom: 3.2vh; }
+.tl-item::before {
+  content: "";
+  position: absolute; left: -5px; top: 6px;
+  width: 12px; height: 12px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.tl-year { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+.tl-title { font-size: 14px; font-weight: 700; margin: 4px 0 4px; }
+.tl-desc { font-size: 12px; color: #555; line-height: 1.8; }
+
+/* ============================================================
+   页脚
+   ============================================================ */
+.footer {
+  padding: 10vh 6vw 6vh;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--fg-dim);
+}
+.footer .big {
+  font-size: clamp(30px, 6vw, 80px);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--fg);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.footer a { color: var(--fg-dim); transition: color 0.2s; }
+.footer a:hover { color: var(--accent); }
+.footer .secret { cursor: pointer; opacity: 0.55; transition: opacity 0.3s, color 0.3s; }
+.footer .secret:hover { opacity: 1; color: var(--accent); }
+
+/* ============================================================
+   滚动入场动画
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 900px) {
+  .project { grid-template-columns: 1fr; gap: 18px; padding: 4vh 0; }
+  .p-thumb { order: -1; max-width: 420px; }
+  .hero .slash-1 { top: 30%; height: 10vh; }
+  .hero .slash-2 { display: none; }
+  .sup-block.circle { width: 34vmin; height: 34vmin; right: -8vw; opacity: 0.5; }
+  .dossier-grid { grid-template-columns: 1fr; }
+  .dossier { transform: none; }
+  .nav a { padding: 8px 8px; font-size: 12px; }
+  .theme-toggle { padding: 7px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ============================================================
+   滚动进度条 + 预览图占位
+   ============================================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 1000;
+}
+body[data-theme="suprematist"] #scroll-progress { background: var(--accent); }
+
+.thumb-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 44px);
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  opacity: 0.9;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 14px, color-mix(in srgb, var(--fg) 6%, transparent) 14px 15px),
+    linear-gradient(135deg, var(--bg-alt), var(--bg));
+  text-align: center;
+  padding: 10px;
+  user-select: none;
+}
+.thumb-ph.red {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(255, 255, 255, 0.08) 14px 15px),
+    var(--accent);
+  color: #fff;
+}
+.thumb-ph.green {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(255, 255, 255, 0.08) 14px 15px),
+    linear-gradient(135deg, #2c5f2d, #1b3d1c);
+  color: #e8f5e0;
+}
+.thumb-ph.blue {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(255, 255, 255, 0.08) 14px 15px),
+    linear-gradient(135deg, #1c3a63, #0f2038);
+  color: #dbe8f5;
+}
+
+/* ============================================================
+   区块标题装饰（斜切分隔）
+   ============================================================ */
+.section-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 0 6vw;
+}
+.strip {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 900;
+  font-style: italic;
+  padding: 6px 18px;
+  transform: skewX(var(--skew));
+}
+body[data-theme="suprematist"] .strip { transform: none; }
+
+/* 列表行（About 技能等） */
+.skill-row .skill-name b { font-weight: 700; }

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目库 · Acct 的个人网站</title>
+<meta name="description" content="Acct 的项目：OAT、L4D2 MC、边缘世界模组等">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .page-head { padding: 18vh 6vw 8vh; position: relative; overflow: hidden; }
+  .page-head .big {
+    font-size: clamp(54px, 12vw, 170px);
+    font-weight: 900; font-style: italic; line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  .page-head .sub { margin-top: 18px; font-size: 12px; letter-spacing: 0.3em; color: var(--fg-dim); }
+  body[data-theme="suprematist"] .page-head .big { font-style: normal; }
+  .page-head .slash { position: absolute; left: -10vw; right: 45vw; top: 52%; height: 8vh; background: var(--accent); transform: rotate(-3deg); opacity: 0.9; z-index: -1; }
+  .project.ghost { opacity: 0.5; }
+  .project.ghost:hover { opacity: 1; }
+  .project.ghost .p-title { color: var(--fg-dim); }
+  details.oat-detail { margin-top: 14px; }
+  details.oat-detail summary {
+    cursor: pointer; font-size: 11px; letter-spacing: 0.14em;
+    color: var(--accent); list-style: none; display: inline-flex; gap: 8px; align-items: center;
+  }
+  details.oat-detail summary::-webkit-details-marker { display: none; }
+  details.oat-detail summary::before { content: "▸"; font-size: 10px; }
+  details.oat-detail[open] summary::before { content: "▾"; }
+  details.oat-detail .body {
+    margin-top: 12px; font-size: 12px; line-height: 1.9; color: var(--fg-dim);
+    border-left: 2px solid var(--accent); padding-left: 14px;
+  }
+  .project:hover details.oat-detail .body,
+  .project:hover details.oat-detail summary { color: #fff; }
+</style>
+</head>
+<body data-theme="p5r">
+
+<div id="theme-curtain"></div>
+<div id="scroll-progress"></div>
+
+<header class="topbar">
+  <a class="logo" href="index.html">ACCT</a>
+  <nav class="nav">
+    <a href="index.html">首页</a>
+    <a href="projects.html" class="active">项目</a>
+    <a href="about.html">关于</a>
+    <button class="theme-toggle" type="button" aria-label="切换主题">
+      <span class="icon">◪</span>
+      <span class="label">P5R</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="slash"></div>
+    <h1 class="big">PROJECTS</h1>
+    <div class="sub">项目库 · 全部作品一览</div>
+  </section>
+
+  <section class="section" style="padding-top:2vh;">
+    <div class="section-head reveal">
+      <span class="section-num">01–07</span>
+      <h2 class="section-title" style="font-size:clamp(26px,4vw,54px);">作品列表</h2>
+    </div>
+
+    <!-- 01 OAT -->
+    <div class="project reveal" id="oat">
+      <div class="p-num">01</div>
+      <div>
+        <div class="p-title">OAT · 开源 AI 团队协作</div>
+        <div class="p-desc">
+          从零搭建的开源 AI 智能体团队协作工具，电脑端与手机端联动。
+          多个智能体分工完成任务，支持任务编排、会话管理与持久化记忆。
+        </div>
+        <details class="oat-detail">
+          <summary>展开介绍</summary>
+          <div class="body">
+            OAT（Open Agent Team）是一个让多个 AI 智能体协同工作的框架：
+            有队列式任务编排（团队任务 / 单人会话）、角色与模型分工、
+            手机可连局域网访问、会话归档与自动化任务。PC 端跑核心服务，
+            手机浏览器直接接入——相当于把「AI 团队」装进局域网。
+          </div>
+        </details>
+        <div class="p-stats">
+          <div><b>OPEN</b><em>SOURCE</em></div>
+          <div><b>PC + MOBILE</b><em>双端</em></div>
+        </div>
+        <div class="p-actions">
+          <a class="p-more" href="https://github.com/AceTaffer/Open-Agent-Team" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">OPEN SOURCE</span>
+        <div class="thumb-ph">OAT<br>AGENT TEAM</div>
+      </div>
+    </div>
+
+    <!-- 02 批量图文处理小程序 -->
+    <div class="project reveal" id="miniapp">
+      <div class="p-num">02</div>
+      <div>
+        <div class="p-title">批量图文处理小程序</div>
+        <div class="p-desc">
+          微信小程序：批量处理图文素材的小工具，一次搞定多张图片的批量操作。
+        </div>
+        <div class="p-stats">
+          <div><b>WECHAT</b><em>小程序</em></div>
+        </div>
+        <div class="p-actions">
+          <span class="p-more">微信小程序 · 敬请期待</span>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">MINI APP</span>
+        <div class="thumb-ph blue">批量图文<br>PROCESS</div>
+      </div>
+    </div>
+
+    <!-- 03 L4D2 MC -->
+    <div class="project reveal" id="l4d2mc">
+      <div class="p-num">03</div>
+      <div>
+        <div class="p-title">L4D2 MC 建造模式</div>
+        <div class="p-desc">
+          把方块建造玩法带进《求生之路 2》的 Steam 工坊模组。
+          31 种方块、团队建造进度 HUD，支持联机协作建造。
+        </div>
+        <div class="p-stats">
+          <div><b>96%</b><em>好评率</em></div>
+          <div><b>900+</b><em>订阅</em></div>
+          <div><b>370+</b><em>收藏</em></div>
+        </div>
+        <div class="p-actions">
+          <a class="p-more" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3813549141" target="_blank" rel="noopener">工坊 →</a>
+          <a class="p-more" href="https://www.bilibili.com/video/BV1h6HJ6AEeJ" target="_blank" rel="noopener">演示视频 →</a>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">MOD</span>
+        <div class="thumb-ph red">L4D2<br>MC BUILD</div>
+      </div>
+    </div>
+
+    <!-- 04 Recycle Trader -->
+    <div class="project reveal" id="recycle">
+      <div class="p-num">04</div>
+      <div>
+        <div class="p-title">Recycle Trader · 万能回收商</div>
+        <div class="p-desc">
+          《边缘世界》模组：一个什么都收的万能回收商。支持 Mod 选项配置，
+          已修复价格崩溃与不可交易物品报错。
+        </div>
+        <div class="p-stats">
+          <div><b>97%</b><em>好评率</em></div>
+          <div><b>2000+</b><em>订阅</em></div>
+          <div><b>200+</b><em>收藏</em></div>
+        </div>
+        <div class="p-actions">
+          <a class="p-more" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3719503680" target="_blank" rel="noopener">工坊 →</a>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">MOD</span>
+        <div class="thumb-ph green">RECYCLE<br>TRADER</div>
+      </div>
+    </div>
+
+    <!-- 05 NanoTech -->
+    <div class="project reveal" id="nanotech">
+      <div class="p-num">05</div>
+      <div>
+        <div class="p-title">NanoTech · 纳米技术</div>
+        <div class="p-desc">
+          《边缘世界》模组：纳米修复仪与编码工具，配合命令栏框选批量维修。
+        </div>
+        <div class="p-stats">
+          <div><b>RIMWORLD</b><em>模组</em></div>
+        </div>
+        <div class="p-actions">
+          <a class="p-more" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3719999155" target="_blank" rel="noopener">工坊 →</a>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">MOD</span>
+        <div class="thumb-ph blue">NANO<br>TECH</div>
+      </div>
+    </div>
+
+    <!-- 06 PVZRimWorld -->
+    <div class="project reveal" id="pvz">
+      <div class="p-num">06</div>
+      <div>
+        <div class="p-title">PVZRimWorld</div>
+        <div class="p-desc">
+          将《植物大战僵尸》的经典植物复刻移植进《边缘世界》：
+          19 种植物、多系武器、僵尸派系与独立科技树。
+        </div>
+        <div class="p-stats">
+          <div><b>RIMWORLD</b><em>大型模组</em></div>
+        </div>
+        <div class="p-actions">
+          <a class="p-more" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3676353877" target="_blank" rel="noopener">工坊 →</a>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">MOD</span>
+        <div class="thumb-ph green">PVZ<br>RIMWORLD</div>
+      </div>
+    </div>
+
+    <!-- 07 SCP-001 -->
+    <div class="project reveal" id="scp001">
+      <div class="p-num">07</div>
+      <div>
+        <div class="p-title">SCP-001「破晓之时」</div>
+        <div class="p-desc">
+          基于 SCP-001 设定制作的大型故事剧本模组（《边缘世界》），正在开发中。
+        </div>
+        <div class="p-stats">
+          <div><b>DEV</b><em>开发中</em></div>
+        </div>
+        <div class="p-actions">
+          <span class="p-more">开发中 · 敬请期待</span>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge dev">WIP</span>
+        <div class="thumb-ph">SCP-001<br>DAYBREAK</div>
+      </div>
+    </div>
+
+    <!-- 08 安全终端手环（表面正常，点进去是 ARG） -->
+    <a class="project reveal" href="news/watch.html" id="safeband">
+      <div class="p-num">08</div>
+      <div>
+        <div class="p-title">安全终端手环 · SafeBand</div>
+        <div class="p-desc">
+          实时定位与轨迹记录的个人安全设备：异常自动报备、一键求助，
+          守护每一个「不会消失」的你。
+        </div>
+        <div class="p-stats">
+          <div><b>PRODUCT</b><em>独立产品</em></div>
+          <div><b>2005</b><em>概念设计</em></div>
+        </div>
+        <div class="p-actions">
+          <span class="p-more">产品页面 →</span>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <span class="badge">PRODUCT</span>
+        <div class="thumb-ph">SAFE<br>BAND</div>
+      </div>
+    </a>
+
+    <!-- ?? 未命名（ARG 入口） -->
+    <div class="project reveal ghost" data-archive-link style="cursor:pointer;">
+      <div class="p-num">??</div>
+      <div>
+        <div class="p-title">未命名项目</div>
+        <div class="p-desc">[ 数据已归档 · 无法访问 ]</div>
+        <div class="p-actions">
+          <span class="p-more">??? →</span>
+        </div>
+      </div>
+      <div class="p-thumb">
+        <div class="thumb-ph">???</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>
+    <div class="big">ACCT</div>
+    <div style="margin-top:10px;">计算机专业 · 硬件产品 · 独立开发者</div>
+  </div>
+  <div style="text-align:right;line-height:2;">
+    <div>© 2026 Acct · 本站维护于 <span class="secret" data-archive-link>2004</span>–2005</div>
+    <div><a href="https://github.com/AceTaffer" target="_blank" rel="noopener">GitHub</a> · <a href="about.html">关于</a></div>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

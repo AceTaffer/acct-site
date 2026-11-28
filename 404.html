@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 · 文件已归档</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  body { background: #050505; color: #9a9a9a; }
+  .err-wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10vh 8vw;
+    font-family: var(--font-mono);
+  }
+  .err-code {
+    font-size: clamp(90px, 20vw, 260px);
+    font-weight: 900;
+    line-height: 0.85;
+    color: #1a1a1a;
+    -webkit-text-stroke: 1px #5a5a5a;
+    letter-spacing: -0.02em;
+    user-select: none;
+  }
+  .err-line { margin-top: 4vh; font-size: 13px; letter-spacing: 0.12em; line-height: 2.2; }
+  .err-line .red { color: #d90000; }
+  .err-line .dim { color: #4a4a4a; }
+  .err-quote {
+    margin-top: 6vh;
+    max-width: 520px;
+    font-size: 12px;
+    line-height: 2.1;
+    color: #6b6b6b;
+    border-left: 2px solid #d90000;
+    padding-left: 16px;
+  }
+  .err-back {
+    margin-top: 7vh;
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: #9a9a9a;
+    border: 1px solid #333;
+    padding: 10px 22px;
+    transition: all 0.3s;
+  }
+  .err-back:hover { border-color: #d90000; color: #d90000; }
+  .archived {
+    margin-top: 5vh;
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: #d90000;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.3s;
+  }
+  .archived:hover { opacity: 1; }
+</style>
+</head>
+<body data-theme="p5r">
+<div class="err-wrap">
+  <div class="err-code">404</div>
+  <div class="err-line">
+    <div>请求的文档不存在。</div>
+    <div class="red">[ 文件已归档 · ACCESS DENIED ]</div>
+    <div class="dim"> ARCHIVE REF: 2004-1271024 / 该档案已被转移至旧服务器。</div>
+  </div>
+  <div class="err-quote">
+    「我们不删除任何东西。<br>
+    只是有些文件，被放到了你找不到的地方。」<br>
+    <span class="dim">— 网络档案管理局 · 归档须知（第 7 条）</span>
+  </div>
+  <a class="err-back" href="index.html">← 返回站点</a>
+  <span class="archived" data-archive-link>[ 查看归档服务器 ]</span>
+</div>
+<script src="assets/main.js"></script>
+</body>
+</html>
